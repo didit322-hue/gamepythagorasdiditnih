@@ -314,6 +314,12 @@
                 ".validate": "newData.hasChildren() || newData.val() === null"
               }
             }
+          },
+          "rotasi": {
+            "$kelas": {
+              ".write": "$room.matches(/^[A-Z0-9]{3,10}$/) && $kelas.matches(/^[7-9][A-J]$/)",
+              ".validate": "newData.hasChildren() || newData.val() === null"
+            }
           }
         }
       },
