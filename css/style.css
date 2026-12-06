@@ -2104,28 +2104,120 @@ img[src*="nusa_"] { image-rendering: pixelated; }
 .brk-bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #4caf50, #9be15d); transition: width 1s linear; }
 @media (prefers-reduced-motion: reduce) { .brk-ic { animation: none; } }
 
-/* Absen: keterangan sumber tautan */
-.ab-src { margin: 2px 0; padding: 6px 12px; font-weight: 800; font-size: .9rem; border-radius: 12px; border: 2px solid; }
-.ab-src.def { color: #1f5f2a; background: #dcf7d2; border-color: #2c7a2c; }
-.ab-src.own { color: #1f4f8a; background: #e1efff; border-color: #2f7fd6; }
+/* ===== Perbaikan HP: 3D Nyata (susunan satu kolom, bisa digulir, tanpa tumpang tindih) ===== */
+.x3:has(.x3-stage) { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; gap: 10px; }
+.x3:has(.x3-stage) > * { flex-shrink: 0; }
+.x3 .x3-stage { flex: 1 0 auto; border-width: 2px; padding: 12px; }
+.x3 .x3-cap { font-size: .95rem; }
+.x3 .x3-host { display: block; font-weight: 700; font-size: .8rem; opacity: .65; }
+.x3 .x3-hint { font-size: .76rem; line-height: 1.35; }
+.x3 .x3-jalan { min-height: 50px; display: flex; align-items: center; justify-content: center; }
+.x3 .x3-nb { align-content: center; min-width: 0; min-height: 68px; gap: 4px; border-width: 2px; background: #fffaf0; }
+.x3 .x3-nb img { width: 30px; height: 30px; }
+.x3 .x3-nb b { font-family: Nunito, sans-serif; font-weight: 800; font-size: .8rem; line-height: 1.2; }
+.x3 .x3-nb span { display: none; }
+@media (max-aspect-ratio: 1/1) {
+  .x3 .x3-stage { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .x3 .x3-scene { flex: none; width: 100%; max-width: 340px; height: clamp(140px, 24vh, 240px); max-height: none; aspect-ratio: auto; }
+  .x3 .x3-scene svg { width: 100%; height: 100%; display: block; }
+  .x3 .x3-run { width: 100%; max-width: 420px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .x3 .x3-stage { flex: none; }
+  .x3 .x3-nb { min-height: 52px; }
+}
 
-/* Presentasi Kelas: tombol PDF + penampil PDF di dalam game (IFP / WebView) */
-.ph-dlbox { flex-wrap: wrap; cursor: default; }
-.ph-dlbox:hover { transform: none; background: #fff0c4; }
-.ph-dlbox .ph-dtx { flex: 1; min-width: 200px; display: grid; gap: 2px; }
-.ph-dlbox .ph-dtx b { font-weight: 800; }
-.ph-dbtn { display: flex; gap: 8px; flex-wrap: wrap; }
-.ph-b { min-height: 48px; padding: 8px 16px; font: 800 .95rem Nunito, sans-serif; color: #fff; border: 3px solid #3b2314; border-radius: 99px; box-shadow: 0 3px 0 #3b2314; cursor: pointer; touch-action: manipulation; }
-.ph-b.view { background: linear-gradient(#ffb84d, #e8821a); } .ph-b.down { background: linear-gradient(#5cc85c, #2c9a3a); } .ph-b.open { background: linear-gradient(#6ab4ff, #2f7fd6); }
-.ph-b:active { transform: translateY(2px); box-shadow: 0 1px 0 #3b2314; }
-.pdfv-modal { max-width: min(96vw, 980px) !important; width: 96vw; }
-.pdfv { display: flex; flex-direction: column; height: min(82vh, 760px); }
-.pdfv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 4px 2px 8px; }
-.pdfv-bar b { flex: 1; font-size: 1.05rem; } .pdfv-cnt { font-size: .85rem; opacity: .8; }
-.pdfv-ctl { display: flex; gap: 6px; }
-.pdfv-ctl button { min-width: 48px; min-height: 44px; padding: 4px 12px; font: 800 1rem Nunito, sans-serif; color: #3b2314; background: #ffe9a6; border: 3px solid #3b2314; border-radius: 12px; cursor: pointer; touch-action: manipulation; }
-.pdfv-body { flex: 1; min-height: 0; overflow: auto; padding: 8px; background: #6b6256; border: 3px solid #3b2314; border-radius: 12px; touch-action: pan-y pinch-zoom; overscroll-behavior: contain; scrollbar-width: auto; text-align: center; }
-.pdfv-body::-webkit-scrollbar { width: 18px; } .pdfv-body::-webkit-scrollbar-thumb { background: #e8c868; border: 3px solid #6b6256; border-radius: 10px; min-height: 60px; }
-.pdfv-pg { display: block; margin: 0 auto 12px; max-width: none; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
-.pdfv-err { padding: 24px 12px; color: #fff; }
-.pdfv-err .btn { margin: 4px; }
+/* ===== Perbaikan HP: Integrasi Platform bisa digulir ===== */
+.int-root { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; padding-bottom: 64px !important; }
+.int-root > * { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .int-hero { padding: 8px 10px; gap: 10px; }
+  .int-hero .int-ic.lg { width: 48px; height: 48px; }
+  .int-hero h2 { font-size: 1.15rem; }
+  .int-hero p { margin: 2px 0 0; font-size: .76rem; line-height: 1.35; }
+  .int-bar { margin: 8px 0; gap: 6px; }
+  .int-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .int-main { height: 100%; padding: 12px 6px 10px; gap: 4px; overflow-wrap: anywhere; }
+  .int-main .int-ic { width: 46px; height: 46px; }
+  .int-main b { font-size: .95rem; }
+  .int-main small { font-size: .72rem; line-height: 1.3; }
+  .int-go { margin-top: auto; font-size: .72rem; padding: 4px 8px; }
+}
+body:has(#app .x3-stage) #jba-host { display: none !important; }
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+  .x3 .x3-stage { padding: 8px; gap: 6px; }
+  .x3 .x3-scene { height: 106px; }
+  .x3 .x3-hint { display: none; }
+  .x3 .x3-nb { min-height: 58px; }
+}
+
+/* ===== Perbaikan HP: Rangka Atap 3D (satu halaman, bisa digulir) ===== */
+#app.scr-rangka3d > .wrap { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; padding-bottom: 64px; }
+#app.scr-rangka3d > .wrap > * { flex: 0 0 auto; }
+.r3d-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.r3d-tags .r3d-tag { display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px !important; font-size: 12px !important; line-height: 1.3; }
+.r3d-nav { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.r3d-nav .btn { min-width: 0; }
+
+/* ===== Perbaikan HP: Presentasi Kelas (pas selebar layar, ringkas) =====
+   Awalan #app agar menang atas CSS bawaan presentasi_pro.js */
+#app .ppx-wrap { width: calc(100% - 12px); max-width: 1000px; min-width: 0; min-height: 0; max-height: calc(100% - 8px); align-self: center; margin: 4px auto; padding-bottom: 64px; }
+@media (max-width: 600px), (max-height: 520px) {
+  #app .ppx-wrap { padding-left: 8px; padding-right: 8px; border-radius: 14px; }
+  #app .ppx-top { position: static; flex-wrap: nowrap; gap: 6px; padding: 8px 0 6px; }
+  #app .ppx-ttl { min-width: 0; flex-wrap: wrap; gap: 2px 6px; }
+  #app .ppx-ttl b { font-size: 14px; }
+  #app .ppx-cnt { font-size: 10.5px; padding: 1px 8px; }
+  #app .ppx-go { flex: none; padding: 7px 10px; font-size: 12px; border-radius: 10px; }
+  #app .ppx-tabs, #app .ppx-flt, #app .ppx-bar { margin: 6px 0; gap: 6px; }
+  #app .ppx-tabs button { padding: 5px; font-size: 12px; }
+  #app .ppx-flt { flex-wrap: wrap; }
+  #app .ppx-flt select { flex: 1 1 120px; padding: 5px 6px; font-size: 12px; }
+  #app .ppx-chip { padding: 5px 8px; font-size: 11.5px; }
+  #app .ppx-btn { min-width: 0; padding: 7px 4px; font-size: 12px; }
+  #app .ppx-btn small { display: none; }
+  #app .ppx-grid { gap: 8px; padding: 0; }
+  #app .ppx-card { display: flex; flex-direction: column; min-width: 0; }
+  #app .ppx-th img { object-fit: contain; }
+  #app .ppx-meta { padding: 5px 7px 2px; }
+  #app .ppx-meta b { font-size: 11.5px; }
+  #app .ppx-meta small { font-size: 10px; }
+  #app .ppx-act { position: static; justify-content: flex-end; margin-top: auto; padding: 0 5px 5px; }
+  #app .ppx-act:empty { display: none; }
+}
+@media (max-width: 600px) {
+  #app .ppx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* =====================================================================
+   KONSISTENSI TAMPILAN: satu font (Nunito, sama dengan label kartu menu)
+   - Seluruh judul, tombol, dialog, dan menu bawah ikut font kartu menu
+   - Dialog "Masuk sebagai..." : teks Guru/Siswa hitam (sebelumnya putih, tidak terbaca)
+   - Menu bawah: "Beranda" tidak terpotong di HP, tab aktif lebih jelas
+   Berlaku di HP, tablet, dan laptop. Tempel di PALING BAWAH css/style.css
+   ===================================================================== */
+:root { --display: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+h1, h2, h3, h4 { font-weight: 900; letter-spacing: 0; }
+.btn, .hud-title, .pill { font-weight: 800; letter-spacing: 0; }
+.menu-card b, .dk > span:last-child {
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+  font-weight: 900 !important; letter-spacing: 0 !important; -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Dialog "Masuk sebagai..." ---- */
+.lp-modal h2, .lp-modal h3, .lp-modal .h-title { color: #2b1a0b; font-size: 1.35rem; font-weight: 900; }
+.lp-btn b { color: #1f1208 !important; text-shadow: none !important; font-family: 'Nunito', system-ui, sans-serif !important; font-weight: 900 !important; font-size: 1.25rem; }
+.lp-btn small { color: #3b2314 !important; font-weight: 800; font-size: .84rem; line-height: 1.25; }
+
+/* ---- Menu bawah (dock) ---- */
+#dock { gap: 3px; padding-left: 4px; padding-right: 4px; }
+.dk { font-size: clamp(.56rem, 2.75vw, .78rem); line-height: 1.1; padding: 2px 0; text-shadow: 0 1px 0 rgba(0,0,0,.75), 0 0 5px rgba(0,0,0,.3); transition: transform .12s, background .15s; }
+.dk > span:last-child { overflow: visible; text-overflow: clip; max-width: none; white-space: nowrap; }
+.dk.on { color: #2b1a0b; text-shadow: none; transform: translateY(-2px); box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 3px 0 var(--line); }
+.dk:hover img, .dk:focus-visible img { transform: scale(1.08); } .dk img { transition: transform .12s; }
+@media (max-width: 460px) { .dk { border-width: 2px; border-radius: 9px; } .dk img { height: 26px; } }
+@media (max-width: 340px) { #dock { gap: 2px; padding-left: 2px; padding-right: 2px; } .dk { font-size: .52rem; } }
+@media (min-width: 700px) { .dk { font-size: .82rem; } }
+@media (min-width: 1100px) { .dk { font-size: .9rem; } }
+@media (max-height: 520px) { .dk { font-size: clamp(.58rem, 2.4vh, .78rem); } }
+/* tulisan "Made by" jangan menempel di tab menu bawah (HP): pindah ke tengah */
+@media (max-width: 600px) { #wm { left: 50%; transform: translateX(-50%); bottom: 2px; white-space: nowrap; } }

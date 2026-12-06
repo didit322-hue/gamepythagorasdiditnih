@@ -76,11 +76,14 @@
     })();
   }
 
+  PP.pdfKartu = { unduh: unduhPdf, lihat: bukaPdf };   // dipakai juga oleh layar LKPD (iframe)
+
   const lama = PP.screens.presentasi;
   if (lama && !lama.__hub && !PP.screens.presentasi_kelas) PP.screens.presentasi_kelas = lama;
 
   const CSS = `
-  .ph-wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 12px 100px;box-sizing:border-box}
+  #app.scr-presentasi{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:auto;scrollbar-color:#a8742f #f3e3b8}
+   .ph-wrap{flex:none;width:100%;max-width:1040px;margin:0 auto;padding:0 12px 100px;box-sizing:border-box}
   .ph-card{position:relative;background:linear-gradient(#fffaf0,#fff3d6);border:4px solid #3b2314;border-radius:24px;box-shadow:inset 0 0 0 3px #fff,0 7px 0 #3b2314;padding:clamp(16px,3vw,28px)}
   .ph-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
   .ph-head .ph-mic{flex:0 0 auto;width:clamp(48px,6vw,64px);height:clamp(48px,6vw,64px);display:grid;place-items:center;font-size:clamp(26px,3.4vw,36px);border-radius:18px;background:#ffe38a;border:3px solid #3b2314;box-shadow:0 3px 0 #3b2314}
@@ -155,9 +158,11 @@
   PP.screens.lkpd_detektif = function () {
     return {
       title: 'LKPD Detektif',
-      html: `<div style="position:relative;width:100%;height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:520px">
-        <button id="ldBack" style="position:absolute;top:6px;right:10px;z-index:2;border-radius:10px;padding:5px 12px;background:#f5a83a;color:#3b2314;border:3px solid #3b2314;font:800 13px Nunito,sans-serif;cursor:pointer">◀ Menu Presentasi</button>
-        <iframe src="lkpd-detektif.html" title="LKPD Detektif" allow="fullscreen" allowtransparency="true" style="width:100%;height:100%;border:0;border-radius:14px;background:transparent"></iframe>
+      html: `<div style="flex:1;min-height:0;width:100%;display:flex;flex-direction:column">
+        <div style="flex:none;display:flex;justify-content:flex-end;padding:4px 10px">
+          <button id="ldBack" style="border-radius:10px;padding:5px 12px;background:#f5a83a;color:#3b2314;border:3px solid #3b2314;font:800 13px Nunito,sans-serif;cursor:pointer">◀ Menu Presentasi</button>
+        </div>
+        <iframe src="lkpd-detektif.html" title="LKPD Detektif" allow="fullscreen" allowtransparency="true" style="flex:1;min-height:0;width:100%;border:0;border-radius:14px;background:transparent"></iframe>
       </div>`,
       mount(root) {
         const ht = document.getElementById('hudTitle'); if (ht) ht.textContent = 'LKPD Detektif';   // TITLES di app.js tidak mengenal layar baru
