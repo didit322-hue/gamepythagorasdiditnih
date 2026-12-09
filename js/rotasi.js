@@ -1,11 +1,7 @@
 /* =========================================================
    STATION ROTATION — pembagian kelompok, jadwal rotasi, layar kelas (IFP),
-<<<<<<< Updated upstream
-   "Stasiun Saya" untuk siswa, nilai per stasiun, dan templat rencana pembelajaran.
-=======
    "Stasiun Saya" untuk siswa, nilai per stasiun, templat rencana pembelajaran,
    dan Stasiun 2 Puzzle Fisik (unduh PDF, pembagian tugas, ceklis, nilai ke Rekap Nilai).
->>>>>>> Stashed changes
    Dimuat SETELAH js/akses_siswa.js (paling akhir). Tidak mengubah berkas lain.
    Data: rooms/{KODE}/rotasi/{kelas}  (lewat PPCloud: Firebase bila diisi, lokal bila tidak)
    Made by Didit Fakhrullah
@@ -34,21 +30,6 @@
     return PPAbsen.KELAS.indexOf(k) >= 0 ? k : '';
   };
   const setK = k => { try { localStorage.setItem(LSK, k); } catch (e) { } };
-<<<<<<< Updated upstream
-  const setTitle = t => { const h = document.getElementById('hudTitle'); if (h) h.textContent = t; };
-
-  /* ---------- model data ---------- */
-  const JENIS = { o: 'Online mandiri', g: 'Dipimpin guru', k: 'Kolaborasi' };
-  const IKON = { o: '💻', g: '👩‍🏫', k: '🤝' };
-  const RUTE = [['', 'Tanpa tombol'], ['peta', 'Peta Petualangan'], ['materi_hub', 'Materi Pembelajaran'], ['buku', 'Buku Digital'], ['kuis', 'Kuis Interaktif'], ['games', 'Game dan Tantangan'], ['jelajah', 'Jelajah Dunia'], ['eksplorasiSlider', 'Eksplorasi Slider'], ['rangka3d', 'Rangka Atap 3D'], ['lkpd', 'LKPD Proyek']];
-  const rLabel = r => (RUTE.filter(x => x[0] === r)[0] || [0, r])[1];
-  const DEF_ST = [
-    { i: 'A', n: 'Belajar Mandiri Online', j: 'o', t: 'Kerjakan pos di Peta Petualangan dan jawab kuisnya.', r: 'peta' },
-    { i: 'B', n: 'Bimbingan Guru', j: 'g', t: 'Eksplorasi segitiga siku-siku bersama guru, lalu tanya jawab.', r: '' },
-    { i: 'C', n: 'Kerja Kelompok LKPD', j: 'k', t: 'Selesaikan LKPD bersama kelompok.', r: 'lkpd' }
-  ];
-  const newDoc = () => ({ v: 1, dur: 15, st: DEF_ST.map(s => Object.assign({}, s)), g: [], run: { on: false, s: 0, a: 0 }, skor: {}, tj: '', tp: 'Teorema Pythagoras' });
-=======
   /* PENTING: elemen #app dipakai ulang oleh semua layar. Pendengar event yang dipasang di sana
      harus dilepas saat layar ditutup, kalau tidak, klik di layar ini ikut memicu kode layar lain. */
   const listen = (bag, el, type, fn) => { el.addEventListener(type, fn); bag.push(() => el.removeEventListener(type, fn)); };
@@ -67,18 +48,12 @@
   ];
   const KS0 = [{ a: 1, b: 5 }, { a: 6, b: 10 }, { a: 11, b: 14 }];     // set kartu LKPD Detektif (nomor kartu 1-14)
   const newDoc = () => ({ v: 1, dur: 15, st: DEF_ST.map(s => Object.assign({}, s)), g: [], run: { on: false, s: 0, a: 0 }, skor: {}, puz: {}, tj: '', tp: 'Teorema Pythagoras' });
->>>>>>> Stashed changes
   const norm = d => {                                // Firebase membuang array/objek kosong: pulihkan bentuknya
     d = d || {};
     const o = newDoc();
     o.dur = Math.max(5, Math.min(60, +d.dur || 15));
     const st = arr(d.st).map((s, i) => ({ i: String(s.i || 'ABCDE'[i] || i + 1), n: String(s.n || ''), j: JENIS[s.j] ? s.j : 'o', t: String(s.t || ''), r: String(s.r || '') }));
     if (st.length) o.st = st;
-<<<<<<< Updated upstream
-    o.g = arr(d.g).map(g => ({ i: String(g.i), n: String(g.n || ''), m: arr(g.m).map(String) }));
-    o.run = Object.assign({ on: false, s: 0, a: 0 }, d.run || {}); o.run.on = !!o.run.on; o.run.s = +o.run.s || 0; o.run.a = +o.run.a || 0;
-    o.skor = d.skor && typeof d.skor === 'object' ? d.skor : {};
-=======
     o.g = arr(d.g).map(g => { const q = { i: String(g.i), n: String(g.n || ''), m: arr(g.m).map(String) }; const sv = parseInt(g.s, 10); if (sv >= 0) q.s = sv; return q; });
     o.det = d.det && typeof d.det === 'object' ? d.det : {};
     o.mis = d.mis && typeof d.mis === 'object' ? d.mis : {};
@@ -87,7 +62,6 @@
     o.run = Object.assign({ on: false, s: 0, a: 0 }, d.run || {}); o.run.on = !!o.run.on; o.run.s = +o.run.s || 0; o.run.a = +o.run.a || 0;
     o.skor = d.skor && typeof d.skor === 'object' ? d.skor : {};
     o.puz = d.puz && typeof d.puz === 'object' ? d.puz : {};
->>>>>>> Stashed changes
     o.tj = String(d.tj || ''); o.tp = String(d.tp || o.tp);
     return o;
   };
@@ -152,8 +126,6 @@
   .rt-note{font-size:.82rem;color:#5a3a1b;margin:0}`;
   document.head.appendChild(st);
 
-<<<<<<< Updated upstream
-=======
   /* ---------- gaya tambahan: tampilan HP dan IFP untuk layar Stasiun 1, 2, 3 ---------- */
   const st2 = document.createElement('style');
   st2.textContent = `.pp-st.wrap.narrow{max-width:780px}.pp-st .rt-card{padding:12px}.pp-st .rt-chips{gap:8px}
@@ -196,21 +168,10 @@
   document.head.appendChild(st2);
 
 
->>>>>>> Stashed changes
   /* =====================================================
      GURU: pengatur Station Rotation
      ===================================================== */
   PP.screens.rotasi = function () {
-<<<<<<< Updated upstream
-    let k = pickKelas(), d = null, names = [], tab = 'kel', tmr = 0, tk = 0, unG = null, root = null, fail = false;
-    const $ = s => root && root.querySelector(s);
-    const saveSoon = () => { clearTimeout(tmr); tmr = setTimeout(async () => { const ok = await C().put('rotasi/' + k, d); const s = $('#rtSv'); if (s) s.textContent = ok ? 'Tersimpan ✓' : 'Belum tersimpan, coba lagi'; }, 500); };
-    const unassigned = () => names.filter(n => !d.g.some(g => g.m.some(m => sameN(m, n))));
-
-    const tabKel = () => {
-      const un = unassigned(), gn = d.g.length || d.st.length;
-      return `<div class="rt-row"><label class="ab-f">Jumlah kelompok<input class="rt-in" type="number" id="rtGn" min="2" max="8" value="${gn}" style="width:90px"></label><button class="btn green" data-rt="auto">Bagi otomatis (acak)</button></div>
-=======
     let k = pickKelas(), d = null, names = [], tab = 'kel', tmr = 0, tk = 0, unG = null, root = null, fail = false; const bag = [];
     const $ = s => root && root.querySelector(s);
     const saveDoc = () => { const o = Object.assign({}, d); delete o.puz; delete o.det; delete o.mis; return C().patch('rotasi/' + k, o); };   // PATCH: data puzzle siswa (puz) tidak ikut tertimpa
@@ -225,7 +186,6 @@
     const tabKelBase = () => {
       const un = unassigned(), gn = d.g.length || d.st.length;
       return `<div class="rt-row"><label class="ab-f">Jumlah kelompok<input class="rt-in" type="number" id="rtGn" min="2" max="12" value="${gn}" style="width:90px"></label><button class="btn green" data-rt="auto">Bagi otomatis (acak)</button></div>
->>>>>>> Stashed changes
         <p class="rt-note">${names.length} siswa dari daftar absen ${esc(kLabel(k))}. Ketuk nama untuk memindahkannya ke kelompok berikutnya. Membagi ulang otomatis menghapus nilai stasiun yang sudah diisi.</p>
         ${names.length ? '' : '<p class="err">Daftar siswa kelas ini kosong. Isi dulu di Absen Kehadiran, tab Absen Manual.</p>'}
         <div class="rt-grid">${d.g.map((g, gi) => `<div class="rt-g"><b>${esc(g.n)}</b> (${g.m.length})<div class="rt-chips">${g.m.map((n, i) => `<button class="rt-chip" data-mv="${gi}|${i}">${esc(n)}</button>`).join('') || '<span class="small">Kosong</span>'}</div></div>`).join('')}
@@ -237,11 +197,7 @@
         <label>Nama</label><input data-f="st|${i}|n" maxlength="40" value="${esc(s.n)}">
         <label>Jenis</label><select data-f="st|${i}|j">${Object.keys(JENIS).map(j => `<option value="${j}" ${j === s.j ? 'selected' : ''}>${IKON[j]} ${JENIS[j]}</option>`).join('')}</select>
         <label>Tugas siswa</label><textarea data-f="st|${i}|t" maxlength="200">${esc(s.t)}</textarea>
-<<<<<<< Updated upstream
-        <label>Tombol langsung ke</label><select data-f="st|${i}|r">${RUTE.map(r => `<option value="${r[0]}" ${r[0] === s.r ? 'selected' : ''}>${r[1]}</option>`).join('')}</select></div>`).join('')}</div>`;
-=======
         <label>Tombol langsung ke</label><select data-f="st|${i}|r">${RUTE.map(r => `<option value="${r[0]}" ${r[0] === s.r ? 'selected' : ''}>${r[1]}</option>`).join('')}</select>${s.j === 'o' && s.r !== 'misi_mandiri' ? `<button class="btn gold sm" style="margin:8px 8px 0 0" data-rt="msset" data-i="${i}">📖 Jadikan misi belajar mandiri</button>` : ''}${s.r !== 'puzzle_stasiun' ? `<button class="btn gold sm" style="margin-top:8px" data-rt="pzset" data-i="${i}">🧩 Jadikan stasiun puzzle fisik</button>` : ''}</div>`).join('')}</div>`;
->>>>>>> Stashed changes
     const tabJad = () => {
       const rounds = d.st.map((_, i) => i);
       return `<div class="rt-row"><label class="ab-f">Lama tiap rotasi (menit)<input class="rt-in" type="number" id="rtDur" min="5" max="60" value="${d.dur}" style="width:110px"></label>
@@ -251,22 +207,14 @@
         ${d.g.length ? `<div class="rt-scroll"><table class="rt-tb"><thead><tr><th>Kelompok</th>${rounds.map(r => `<th>Rotasi ${r + 1}</th>`).join('')}</tr></thead><tbody>${d.g.map((g, gi) => `<tr><th>${esc(g.n)}</th>${rounds.map(r => { const s = stOf(d, gi, r); return `<td>${esc(s.i)} · ${esc(s.n)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="err">Bagi kelompok dulu di tab Kelompok.</p>'}`;
     };
     const avg = gid => { const v = d.st.map(s => (d.skor[gid] || {})[s.i]).filter(x => x !== undefined && x !== '' && isFinite(x)).map(Number); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : '-'; };
-<<<<<<< Updated upstream
-    const tabNil = () => d.g.length ? `<p class="rt-note">Isi nilai 0 sampai 100 untuk tiap kelompok di tiap stasiun (hasil LKPD, pengamatan di stasiun guru, dan seterusnya). Rata-ratanya muncul di Rekap Nilai, kolom Nilai Stasiun.</p>
-=======
     const tabNil = () => d.g.length ? `<p class="rt-note">Isi nilai 0 sampai 100 untuk tiap kelompok di tiap stasiun (hasil LKPD, pengamatan di stasiun guru, dan seterusnya). Rata-ratanya muncul di Rekap Nilai, kolom Nilai Stasiun.${d.st.some(s => s.r === 'puzzle_stasiun') ? ' Nilai stasiun Puzzle terisi otomatis dari ceklis siswa (boleh diubah di sini).' : ''}${d.st.some(s => s.r === 'lkpd_detektif') ? ' Nilai stasiun LKPD Detektif terisi otomatis dari halaman LKPD Detektif.' : ''}${d.st.some(s => s.r === 'misi_mandiri') ? ' Nilai stasiun Misi Mandiri terisi otomatis dari baca, video, eksplorasi, dan kuis siswa.' : ''}</p>
->>>>>>> Stashed changes
       <div class="rt-scroll"><table class="rt-tb"><thead><tr><th>Kelompok</th>${d.st.map(s => `<th>${esc(s.i)} · ${esc(s.n)}</th>`).join('')}<th>Rata-rata</th></tr></thead><tbody>${d.g.map(g => `<tr><th>${esc(g.n)}</th>${d.st.map(s => `<td><input type="number" min="0" max="100" data-sk="${esc(g.i)}|${esc(s.i)}" value="${esc((d.skor[g.i] || {})[s.i] == null ? '' : d.skor[g.i][s.i])}" aria-label="Nilai ${esc(g.n)} stasiun ${esc(s.i)}"></td>`).join('')}<td data-avg="${esc(g.i)}"><b>${avg(g.i)}</b></td></tr>`).join('')}</tbody></table></div>` : '<p class="err">Bagi kelompok dulu di tab Kelompok.</p>';
     const tplText = () => {
       const S = d.st.length, tot = S * d.dur, lines = [];
       lines.push('RENCANA PEMBELAJARAN: STATION ROTATION', '', 'Mata pelajaran : Matematika', 'Kelas          : ' + kLabel(k), 'Topik          : ' + (d.tp || '-'), 'Model          : Station Rotation (' + S + ' stasiun x ' + d.dur + ' menit)', 'Alokasi waktu  : ' + (tot + 20) + ' menit (pembukaan 10, rotasi ' + tot + ', penutup 10)', '', 'TUJUAN PEMBELAJARAN', d.tj || '(isi tujuan pembelajaran)', '', 'LANGKAH PEMBELAJARAN', '1. Pembukaan (10 menit): salam, apersepsi, pembagian kelompok, penjelasan aturan rotasi dan tanda bel.', '2. Kegiatan inti, rotasi stasiun (' + tot + ' menit):');
       d.st.forEach((_, r) => { lines.push('   Rotasi ' + (r + 1) + ' (' + d.dur + ' menit)'); d.g.forEach((g, gi) => { const s = stOf(d, gi, r); lines.push('     ' + g.n + ' -> Stasiun ' + s.i + ' ' + s.n + ' (' + JENIS[s.j] + '). ' + s.t); }); });
       lines.push('3. Penutup (10 menit): refleksi (menu Refleksi), tiket keluar berupa kuis singkat, penyimpulan bersama.', '', 'PENILAIAN');
-<<<<<<< Updated upstream
-      d.st.forEach(s => lines.push('- Stasiun ' + s.i + ' ' + s.n + ': ' + (s.j === 'o' ? 'skor otomatis dari kuis dan game di aplikasi' : s.j === 'g' ? 'pengamatan dan tanya jawab oleh guru' : 'rubrik hasil kerja kelompok (LKPD)')));
-=======
       d.st.forEach(s => lines.push('- Stasiun ' + s.i + ' ' + s.n + ': ' + (s.j === 'p' ? 'ceklis puzzle fisik di aplikasi (otomatis ke Rekap Nilai)' : s.j === 'o' ? (s.r === 'misi_mandiri' ? 'nilai misi mandiri otomatis (baca 10, video 10, eksplorasi 20, kuis 60%)' : 'nilai kuis dan game tercatat di aplikasi; guru mengisi nilai stasiun') : s.j === 'g' ? 'pengamatan dan tanya jawab oleh guru' : 'rubrik hasil kerja kelompok (LKPD)')));
->>>>>>> Stashed changes
       lines.push('Nilai stasiun dicatat guru di Station Rotation, tab Nilai, dan muncul di Rekap Nilai (kolom Nilai Stasiun).');
       return lines.join('\n');
     };
@@ -274,10 +222,7 @@
       <label class="ab-f">Tujuan pembelajaran<textarea class="rt-in" data-f="tj" rows="4" maxlength="600" placeholder="Tulis tujuan pembelajaran, satu per baris">${esc(d.tj)}</textarea></label>
       <div class="rt-row"><button class="btn green" data-rt="copy">Salin teks</button><button class="btn blue" data-rt="doc">Unduh Word (.doc)</button></div>
       <pre class="rt-pre" id="rtOut">${esc(tplText())}</pre>`;
-<<<<<<< Updated upstream
-=======
     const tabKel = () => tabKelBase() + ksPanel();
->>>>>>> Stashed changes
     const body = () => tab === 'kel' ? tabKel() : tab === 'sta' ? tabSta() : tab === 'jad' ? tabJad() : tab === 'nil' ? tabNil() : tabTpl();
     const tickUI = () => {
       const js = $('#rtJs'), jt = $('#rtJt'); if (!js || !d) return; const x = state(d);
@@ -301,24 +246,6 @@
       d = norm(v); if (!d.g.length) names = []; names = await roster(k); draw();
     };
     const auto = n => {
-<<<<<<< Updated upstream
-      n = Math.max(2, Math.min(8, +n || 3)); const sh = shuffle(names);
-      d.g = Array.from({ length: n }, (_, i) => ({ i: 'g' + (i + 1), n: 'Kelompok ' + (i + 1), m: [] }));
-      sh.forEach((nm, i) => d.g[i % n].m.push(nm)); d.skor = {}; C().put('rotasi/' + k, d); draw();
-    };
-    return {
-      html: '<div class="wrap narrowish"><div class="panel fill pad ab scrollbox" id="rtHub"></div></div>',
-      unmount() { clearInterval(tk); clearTimeout(tmr); unG && unG(); },
-      mount(r) {
-        root = r; setTitle('Station Rotation');
-        try { unG = PPGuru.onChange(() => { if (!d) load(); else draw(); }); } catch (e) { }
-        r.addEventListener('click', e => {
-          const b = e.target.closest('[data-tab],[data-mv],[data-un],[data-rt]'); if (!b) return;
-          if (b.dataset.tab) { tab = b.dataset.tab; draw(); return; }
-          if (b.dataset.mv) { const [gi, i] = b.dataset.mv.split('|').map(Number), nm = d.g[gi].m.splice(i, 1)[0]; d.g[(gi + 1) % d.g.length].m.push(nm); saveSoon(); draw(); return; }
-          if (b.dataset.un) { const nm = unassigned()[+b.dataset.un]; if (nm && d.g.length) { d.g[0].m.push(nm); saveSoon(); draw(); } else PP.ui.toast('Bagi kelompok dulu.'); return; }
-          const a = b.dataset.rt;
-=======
       n = Math.max(2, Math.min(12, +n || 3)); const sh = shuffle(names);
       d.g = Array.from({ length: n }, (_, i) => ({ i: 'g' + (i + 1), n: 'Kelompok ' + (i + 1), m: [] }));
       sh.forEach((nm, i) => d.g[i % n].m.push(nm)); d.skor = {}; d.puz = {}; d.det = {}; d.mis = {}; C().del('rotasi/' + k + '/mis'); C().del('rotasi/' + k + '/skor'); C().del('rotasi/' + k + '/puz'); C().del('rotasi/' + k + '/det'); saveDoc(); draw();
@@ -337,31 +264,18 @@
           if (b.dataset.un) { const nm = unassigned()[+b.dataset.un]; if (nm && d.g.length) { d.g[0].m.push(nm); saveSoon(); draw(); } else PP.ui.toast('Bagi kelompok dulu.'); return; }
           const a = b.dataset.rt;
           if (!d && a !== 'login' && a !== 'reload') return;
->>>>>>> Stashed changes
           if (a === 'login') needGuru(draw);
           else if (a === 'reload') load();
           else if (a === 'auto') { if (!names.length) return PP.ui.toast('Daftar siswa kosong.'); auto($('#rtGn').value); }
           else if (act[a]) { if (!d.g.length && a === 'start') return PP.ui.toast('Bagi kelompok dulu.'); beep(1); act[a](d); pushRun(k, d); tickUI(); }
-<<<<<<< Updated upstream
-=======
           else if (a === 'msset') { const i = +b.dataset.i; if (d.st[i]) { Object.assign(d.st[i], { n: 'Misi Belajar Mandiri', j: 'o', t: 'Kerjakan sendiri: baca materi, tonton video animasi, isi tabel eksplorasi, lalu kuis (target skor 70).', r: 'misi_mandiri' }); saveSoon(); draw(); PP.ui.toast('Stasiun ' + d.st[i].i + ' sekarang misi belajar mandiri.'); } }
           else if (a === 'ksadd') { d.ks.push({ a: 1, b: 5 }); saveSoon(); draw(); }
           else if (a === 'ksdel') { const i = +b.dataset.i; if (d.ks.length > 1) { d.ks.splice(i, 1); d.g.forEach(g => { if (g.s >= d.ks.length) delete g.s; else if (g.s > i) g.s--; }); saveSoon(); draw(); } }
           else if (a === 'pzset') { const i = +b.dataset.i; if (d.st[i]) { Object.assign(d.st[i], { n: 'Puzzle Pythagoras (fisik)', j: 'p', t: 'Susun puzzle fisik bersama kelompok di meja. Ceklis hasil dan nama anggota di aplikasi.', r: 'puzzle_stasiun' }); saveSoon(); draw(); PP.ui.toast('Stasiun ' + d.st[i].i + ' sekarang puzzle fisik.'); } }
->>>>>>> Stashed changes
           else if (a === 'layar') { setK(k); PP.go('rotasi-layar'); }
           else if (a === 'copy') { const t = tplText(); (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => PP.ui.toast('Teks disalin.'), () => PP.ui.modal('<h3>Salin teks</h3><textarea class="csvbox" readonly rows="10">' + esc(t) + '</textarea><div class="row end"><button class="btn" data-close>Tutup</button></div>')); }
           else if (a === 'doc') { const h = '<html><head><meta charset="utf-8"></head><body><div style="white-space:pre-wrap;font-family:Arial;font-size:11pt">' + esc(tplText()) + '</div></body></html>'; const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob(['\ufeff' + h], { type: 'application/msword' })); l.download = 'rencana_station_rotation_' + k + '.doc'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 3000); }
         });
-<<<<<<< Updated upstream
-        r.addEventListener('change', e => {
-          const t = e.target;
-          if (t.id === 'rtK') { k = t.value; if (k) setK(k); load(); }
-          else if (t.id === 'rtSc') { const n = +t.value; while (d.st.length < n) { const i = d.st.length; d.st.push({ i: 'ABCDE'[i], n: 'Stasiun ' + 'ABCDE'[i], j: 'o', t: '', r: '' }); } d.st.length = n; saveSoon(); draw(); }
-          else if (t.id === 'rtDur') { d.dur = Math.max(5, Math.min(60, +t.value || 15)); t.value = d.dur; saveSoon(); }
-        });
-        r.addEventListener('input', e => {
-=======
         listen(bag, r, 'change', e => {
           const t = e.target;
           if (t.id === 'rtK') { k = t.value; if (k) setK(k); load(); }
@@ -371,7 +285,6 @@
           else if (t.id === 'rtDur') { d.dur = Math.max(5, Math.min(60, +t.value || 15)); t.value = d.dur; saveSoon(); }
         });
         listen(bag, r, 'input', e => {
->>>>>>> Stashed changes
           const t = e.target;
           if (t.dataset.f) { const p = t.dataset.f.split('|'); if (p[0] === 'st') d.st[+p[1]][p[2]] = t.value; else d[p[0]] = t.value; saveSoon(); if (tab === 'tpl') { const o = $('#rtOut'); if (o) o.textContent = tplText(); } }
           else if (t.dataset.sk) {
@@ -389,11 +302,7 @@
      LAYAR KELAS (IFP): hitung mundur + tabel kelompok ke stasiun
      ===================================================== */
   PP.screens['rotasi-layar'] = function () {
-<<<<<<< Updated upstream
-    let k = pickKelas(), d = null, stop = null, iv = 0, last = -2, root = null;
-=======
     let k = pickKelas(), d = null, stop = null, iv = 0, last = -2, root = null; const bag = [];
->>>>>>> Stashed changes
     const $ = s => root && root.querySelector(s);
     const flash = txt => { const f = document.createElement('div'); f.className = 'rt-fl'; f.textContent = txt; f.onclick = () => f.remove(); document.body.appendChild(f); setTimeout(() => f.remove(), 7000); };
     const ctl = () => isGuru() ? `<button class="btn green sm" data-rt="start">▶ Mulai</button><button class="btn sm" data-rt="pause">⏸ Jeda</button><button class="btn blue sm" data-rt="next">⏭ Berikutnya</button><button class="btn sm" data-rt="reset">↺ Ulang</button><button class="btn gold sm" data-rt="full">⛶ Layar penuh</button>` : '';
@@ -403,48 +312,29 @@
         return `<div class="rt-card"><b style="font-size:1.2rem">${esc(gr.n)}</b><div class="rt-stn"><span class="rt-ic">${IKON[s.j]}</span><b>Stasiun ${esc(s.i)}: ${esc(s.n)}</b></div><div class="small">${esc(gr.m.slice(0, 8).join(', '))}${gr.m.length > 8 ? '…' : ''}</div>${nx && x.started && !x.done ? `<div class="small" style="margin-top:6px"><b>Berikutnya:</b> Stasiun ${esc(nx.i)} ${esc(nx.n)}</div>` : ''}</div>`; }).join('');
     };
     const tick = () => {
-<<<<<<< Updated upstream
-      if (!d) return; const x = state(d);
-      $('#rtT').textContent = fmt(x.left);
-      $('#rtSub').textContent = !x.started ? 'Menunggu guru menekan Mulai' : x.done ? 'Selesai. Terima kasih!' : (d.run.on ? '' : 'Dijeda · ') + 'Rotasi ' + (x.rd + 1) + ' dari ' + x.S;
-      $('#rtBar').style.width = (x.started ? Math.min(100, x.e / (x.S * durMs(d)) * 100) : 0) + '%';
-=======
       if (!d || !root) return; const x = state(d);
       const tT = $('#rtT'), tS = $('#rtSub'), tB = $('#rtBar'); if (!tT || !tS || !tB) return;
       tT.textContent = fmt(x.left);
       tS.textContent = !x.started ? 'Menunggu guru menekan Mulai' : x.done ? 'Selesai. Terima kasih!' : (d.run.on ? '' : 'Dijeda · ') + 'Rotasi ' + (x.rd + 1) + ' dari ' + x.S;
       tB.style.width = (x.started ? Math.min(100, x.e / (x.S * durMs(d)) * 100) : 0) + '%';
->>>>>>> Stashed changes
       const key = x.started ? (x.done ? 'done' : x.rd) : -1;
       if (key !== last) { if (last !== -2 && x.started) { beep(3); flash(x.done ? 'SELESAI!' : 'PINDAH STASIUN!'); } last = key; grid(); }
     };
     const watch = () => { stop && stop(); stop = null; if (!k) return; stop = C().watch('rotasi/' + k, v => { d = norm(v); cache[k] = d; const t = $('#rtLk'); if (t) t.textContent = kLabel(k); if (!d.g.length) { const g = $('#rtGrid'); if (g) g.innerHTML = '<p class="err">Guru belum membagi kelompok.</p>'; } else { last = last === -2 ? -2 : last; grid(); } tick(); }, 2000); };
     return {
       html: '<div class="wrap wide"><div class="panel fill pad rt rt-big scrollbox" id="rtL"></div></div>',
-<<<<<<< Updated upstream
-      unmount() { stop && stop(); clearInterval(iv); },
-=======
       unmount() { stop && stop(); clearInterval(iv); unlisten(bag); root = null; },
->>>>>>> Stashed changes
       mount(r) {
         root = r; setTitle('Layar Station Rotation');
         const sel = isGuru() ? `<select class="rt-in" id="rtK" style="width:auto"><option value="">— kelas —</option>${PPAbsen.KELAS.map(c => `<option value="${c}" ${c === k ? 'selected' : ''}>${esc(kLabel(c))}</option>`).join('')}</select>` : '';
         $('#rtL').innerHTML = `<div class="rt-row" style="justify-content:space-between"><div><h2 class="h-title" style="margin:0">Station Rotation</h2><p class="small" style="margin:0" id="rtLk">${esc(kLabel(k))}</p></div><div class="rt-row">${sel}${ctl()}<button class="btn sm" data-go="${isGuru() ? 'rotasi' : 'menu'}">Kembali</button></div></div>
           <div class="rt-time" id="rtT">00:00</div><div class="rt-sub" id="rtSub">Memuat…</div><div class="bar"><i id="rtBar"></i></div><div class="rt-grid" id="rtGrid"></div>`;
-<<<<<<< Updated upstream
-        r.addEventListener('click', e => {
-=======
         listen(bag, r, 'click', e => {
->>>>>>> Stashed changes
           const b = e.target.closest('[data-rt]'); if (!b || !d) return; const a = b.dataset.rt;
           if (a === 'full') { try { (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement); } catch (x) { } return; }
           if (act[a]) needGuru(() => { beep(1); act[a](d); pushRun(k, d); tick(); });
         });
-<<<<<<< Updated upstream
-        r.addEventListener('change', e => { if (e.target.id === 'rtK') { k = e.target.value; if (k) setK(k); d = null; last = -2; watch(); } });
-=======
         listen(bag, r, 'change', e => { if (e.target.id === 'rtK') { k = e.target.value; if (k) setK(k); d = null; last = -2; watch(); } });
->>>>>>> Stashed changes
         watch(); iv = setInterval(tick, 500);
       }
     };
@@ -454,11 +344,7 @@
      SISWA: Stasiun Saya
      ===================================================== */
   PP.screens.stasiun = function () {
-<<<<<<< Updated upstream
-    let k = pickKelas(), d = null, stop = null, iv = 0, sig = '', root = null, lastRd = -2;
-=======
     let k = pickKelas(), d = null, stop = null, iv = 0, sig = '', root = null, lastRd = -2; const bag = [];
->>>>>>> Stashed changes
     const $ = s => root && root.querySelector(s);
     const nm = () => String(PP.nm ? PP.nm() : '').trim();
     const draw = () => {
@@ -484,27 +370,17 @@
     const watch = () => { stop && stop(); stop = null; if (!k) { draw(); return; } stop = C().watch('rotasi/' + k, v => { d = v ? norm(v) : null; if (d) cache[k] = d; else { sig = ''; draw(); } tick(); }, 2500); };
     return {
       html: '<div class="wrap narrow"><div class="panel fill pad rt scrollbox" id="stBox"></div></div>',
-<<<<<<< Updated upstream
-      unmount() { stop && stop(); clearInterval(iv); },
-      mount(r) {
-        root = r; setTitle('Stasiun Saya');
-        if (isGuru()) { r.querySelector('#stBox').innerHTML = '<h2 class="h-title">Stasiun Saya</h2><p class="small">Halaman ini untuk siswa. Guru mengatur dan memantau rotasi lewat Station Rotation.</p><div class="row"><button class="btn green" data-go="rotasi">Buka Station Rotation</button><button class="btn gold" data-go="rotasi-layar">Layar kelas</button></div>'; return; }
-        r.addEventListener('change', e => { if (e.target.id === 'stK' && e.target.value) { k = e.target.value; setK(k); watch(); } });
-=======
       unmount() { stop && stop(); clearInterval(iv); unlisten(bag); root = null; },
       mount(r) {
         root = r; setTitle('Stasiun Saya');
         if (isGuru()) { r.querySelector('#stBox').innerHTML = '<h2 class="h-title">Stasiun Saya</h2><p class="small">Halaman ini untuk siswa. Guru mengatur dan memantau rotasi lewat Station Rotation.</p><div class="row"><button class="btn green" data-go="rotasi">Buka Station Rotation</button><button class="btn gold" data-go="rotasi-layar">Layar kelas</button></div>'; return; }
         listen(bag, r, 'change', e => { if (e.target.id === 'stK' && e.target.value) { k = e.target.value; setK(k); watch(); } });
->>>>>>> Stashed changes
         draw(); watch(); iv = setInterval(tick, 500);
       }
     };
   };
 
   /* =====================================================
-<<<<<<< Updated upstream
-=======
      STASIUN 2: PUZZLE FISIK (disusun di meja, aplikasi untuk petunjuk dan ceklis)
      Data: rotasi/{kelas}/puz/{idKelompok} = { n, ex:{hash:nama}, ab:{hash:1}, as:{p0:{hash:1}}, ok:{p0:{hash:1}} }
      Kunci memakai hash nama (bukan nama) karena nama boleh memuat titik. Nilai kelompok ikut ke skor stasiun.
@@ -1022,7 +898,6 @@
   };
 
   /* =====================================================
->>>>>>> Stashed changes
      Menu utama: kartu Station Rotation (guru) / Stasiun Saya (siswa)
      ===================================================== */
   const baseMenu = PP.screens.menu;
@@ -1036,10 +911,7 @@
           const go = isGuru() ? 'rotasi' : 'stasiun', ttl = isGuru() ? 'Station Rotation' : 'Stasiun Saya', dsc = isGuru() ? 'Kelompok, jadwal, dan timer.' : 'Lihat stasiun dan tugas kelompokmu.';
           g.insertAdjacentHTML('beforeend', '<button class="menu-card c8" data-go="' + go + '" style="--i:20"><span class="mc-ic"><span class="mc-plate" style="font-size:2.2rem">🔄</span></span><b>' + ttl + '</b><span class="mc-d">' + dsc + '</span></button>');
         }
-<<<<<<< Updated upstream
-=======
         if (g && !t.content.querySelector('[data-go="stasiun_hub"]')) g.insertAdjacentHTML('beforeend', '<button class="menu-card c8" data-go="stasiun_hub" style="--i:21"><span class="mc-ic"><span class="mc-plate" style="font-size:2.2rem">🧭</span></span><b>Stasiun 1 · 2 · 3</b><span class="mc-d">Misi mandiri, puzzle, dan LKPD Detektif.</span></button>');
->>>>>>> Stashed changes
         r.html = t.innerHTML;
       } catch (e) { console.warn('[rotasi]', e); }
       return r;
@@ -1052,16 +924,6 @@
   if (window.PPRapor) {
     const R = PPRapor, i = R.HEAD.findIndex(h => h[0] === 'fn');
     if (!R.HEAD.some(h => h[0] === 'stn')) R.HEAD.splice(i < 0 ? R.HEAD.length : i, 0, ['stn', 'Nilai Stasiun']);
-<<<<<<< Updated upstream
-    const oAll = R.all, oCell = R.cell, oMine = R.mine;
-    R.all = async function () {
-      const res = await oAll.apply(this, arguments);
-      try { const all = (await C().get('rotasi')) || {}; (res.rows || []).forEach(r => { const doc = all[normK(r.k)]; r.stn = doc ? stnOf(norm(doc), r.n) : ''; }); } catch (e) { }
-      return res;
-    };
-    R.mine = function () { const o = oMine.apply(this, arguments); try { ensure(o.k); } catch (e) { } return o; };
-    R.cell = function (r, key) { if (key === 'stn') return r.stn !== undefined ? r.stn : stnOf(cache[normK(r.k)], r.n); return oCell.apply(this, arguments); };
-=======
     if (!R.HEAD.some(h => h[0] === 'pzt')) { const j = R.HEAD.findIndex(h => h[0] === 'fn'); R.HEAD.splice(j < 0 ? R.HEAD.length : j, 0, ['pzt', 'Puzzle Stasiun 2 (selesai)'], ['pzn', 'Nilai Puzzle Stasiun 2'], ['dkt', 'Nilai LKPD Detektif'], ['mis', 'Nilai Misi Stasiun 1']); }
     const oAll = R.all, oCell = R.cell, oMine = R.mine;
     R.all = async function () {
@@ -1071,7 +933,6 @@
     };
     R.mine = function () { const o = oMine.apply(this, arguments); try { ensure(o.k); } catch (e) { } return o; };
     R.cell = function (r, key) { if (key === 'mis') { return r.mis !== undefined ? r.mis : misOf(cache[normK(r.k)], r.n); } if (key === 'dkt') { return r.dkt !== undefined ? r.dkt : detOf(cache[normK(r.k)], r.n); } if (key === 'pzt' || key === 'pzn') { if (r[key] !== undefined) return r[key]; const z = pzOf(cache[normK(r.k)], r.n); return z ? (key === 'pzt' ? z.t : z.n) : ''; } if (key === 'stn') return r.stn !== undefined ? r.stn : stnOf(cache[normK(r.k)], r.n); return oCell.apply(this, arguments); };
->>>>>>> Stashed changes
   }
   try { const p = pickKelas(); if (p) ensure(p); } catch (e) { }
 
